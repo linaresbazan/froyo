@@ -3,4 +3,18 @@ const userInputString = prompt(
   "vanilla, vanilla, vanilla, strawberry, coffee, coffee"
 );
 
-const flavorArr = userInputString.split(",");
+const flavorArr = userInputString.replaceAll(" ", "").split(",");
+
+function getItemCount(itemArr) {
+    const itemObj = {};
+    for (let i = 0; i < itemArr.length; i++) {
+        const element = itemArr[i];
+        if (element in itemObj) {
+            itemObj[element]++;  
+        } else {
+            itemObj[element] = 1;
+        }
+    }
+    return itemObj;
+}
+console.log(getItemCount(flavorArr));
