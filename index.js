@@ -17,4 +17,12 @@ function getItemCount(itemArr) {
     }
     return itemObj;
 }
-console.log(getItemCount(flavorArr));
+
+function printItemCount(itemObj) {
+    for (const item in itemObj) {
+        console.log(item, itemObj[item]);
+    }
+}
+
+const flavorCountObj = getItemCount(flavorArr);
+printItemCount(flavorCountObj);
